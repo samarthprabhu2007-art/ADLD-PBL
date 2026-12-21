@@ -1,0 +1,1571 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="3.7.2" version="1.0">
+  This file is intended to be loaded by Logisim-evolution v3.7.2(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0">
+    <tool name="Pin">
+      <a name="appearance" val="classic"/>
+    </tool>
+  </lib>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#Memory" name="4"/>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#Base" name="6"/>
+  <main name="Dashboard"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings/>
+  <toolbar>
+    <tool lib="6" name="Poke Tool"/>
+    <tool lib="6" name="Edit Tool"/>
+    <tool lib="6" name="Wiring Tool"/>
+    <tool lib="6" name="Text Tool"/>
+  </toolbar>
+  <circuit name="Dashboard">
+    <a name="circuit" val="Dashboard"/>
+    <a name="simulationFrequency" val="64.0"/>
+    <comp lib="0" loc="(160,650)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="facing" val="north"/>
+      <a name="incoming" val="8"/>
+    </comp>
+    <comp lib="0" loc="(160,670)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="PULSES"/>
+      <a name="labelfont" val="SansSerif plain 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(230,210)" name="Clock"/>
+    <comp lib="0" loc="(230,240)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(230,270)" name="Pin">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="0" loc="(230,300)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(230,330)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(490,650)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="2"/>
+      <a name="bit11" val="2"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="2"/>
+      <a name="bit9" val="2"/>
+      <a name="facing" val="north"/>
+      <a name="fanout" val="3"/>
+      <a name="incoming" val="12"/>
+    </comp>
+    <comp lib="0" loc="(490,670)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLOCKS"/>
+      <a name="labelfont" val="SansSerif plain 10"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(620,330)" name="Tunnel">
+      <a name="label" val="CLOCKS"/>
+      <a name="labelfont" val="SansSerif plain 10"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(620,360)" name="Tunnel">
+      <a name="label" val="TARGET"/>
+      <a name="labelfont" val="SansSerif plain 10"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(660,300)" name="Bit Extender">
+      <a name="in_width" val="5"/>
+      <a name="out_width" val="8"/>
+      <a name="type" val="zero"/>
+    </comp>
+    <comp lib="0" loc="(680,300)" name="Tunnel">
+      <a name="label" val="PULSES"/>
+      <a name="labelfont" val="SansSerif plain 10"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(820,650)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="2"/>
+      <a name="bit11" val="2"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="2"/>
+      <a name="bit9" val="2"/>
+      <a name="facing" val="north"/>
+      <a name="fanout" val="3"/>
+      <a name="incoming" val="12"/>
+    </comp>
+    <comp lib="0" loc="(820,670)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="TARGET"/>
+      <a name="labelfont" val="SansSerif plain 10"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="5" loc="(130,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(410,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(460,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(510,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(730,210)" name="LED">
+      <a name="color" val="#0074be"/>
+      <a name="offcolor" val="#dbe5ef"/>
+    </comp>
+    <comp lib="5" loc="(730,240)" name="LED">
+      <a name="color" val="#0074be"/>
+      <a name="offcolor" val="#dbe5ef"/>
+    </comp>
+    <comp lib="5" loc="(730,270)" name="LED">
+      <a name="color" val="#00885c"/>
+      <a name="offcolor" val="#dbe5ef"/>
+    </comp>
+    <comp lib="5" loc="(740,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(790,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(80,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="5" loc="(840,590)" name="Hex Digit Display">
+      <a name="bg" val="#f6f8fc"/>
+      <a name="color" val="#1766a5"/>
+      <a name="decimalPoint" val="false"/>
+      <a name="offcolor" val="#e4eaf2"/>
+    </comp>
+    <comp lib="6" loc="(250,452)" name="Text">
+      <a name="color" val="#526986"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Live values in hexadecimal"/>
+    </comp>
+    <comp lib="6" loc="(390,484)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Input clocks"/>
+    </comp>
+    <comp lib="6" loc="(390,507)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Preset result: 72 (048 hex)"/>
+    </comp>
+    <comp lib="6" loc="(50,38)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 32"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Fractional-N Divider"/>
+    </comp>
+    <comp lib="6" loc="(52,101)" name="Text">
+      <a name="color" val="#233e5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Run the preset with Simulate &gt; Auto-Tick Enabled."/>
+    </comp>
+    <comp lib="6" loc="(52,122)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Preset N = 4 and F = 8 alternates 4 and 5 input clocks per pulse."/>
+    </comp>
+    <comp lib="6" loc="(52,167)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 20"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Controls"/>
+    </comp>
+    <comp lib="6" loc="(52,215)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="font" val="SansSerif bold 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Input clock"/>
+    </comp>
+    <comp lib="6" loc="(52,245)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="font" val="SansSerif bold 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Reset"/>
+    </comp>
+    <comp lib="6" loc="(52,275)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="font" val="SansSerif bold 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Custom mode"/>
+    </comp>
+    <comp lib="6" loc="(52,305)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="font" val="SansSerif bold 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Integer N"/>
+    </comp>
+    <comp lib="6" loc="(52,335)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="font" val="SansSerif bold 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Fraction F"/>
+    </comp>
+    <comp lib="6" loc="(52,363)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="0 = preset   1 = custom"/>
+    </comp>
+    <comp lib="6" loc="(52,386)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 12"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="N: 2 to 255    F: 0 to 15"/>
+    </comp>
+    <comp lib="6" loc="(52,452)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 22"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Measurement"/>
+    </comp>
+    <comp lib="6" loc="(52,67)" name="Text">
+      <a name="color" val="#526986"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="ADLD project  |  Logisim Evolution"/>
+    </comp>
+    <comp lib="6" loc="(52,722)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 17"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Try your own settings"/>
+    </comp>
+    <comp lib="6" loc="(52,746)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Pause ticks. Set Reset to 1, turn on Custom mode, and set N and F with the Poke tool."/>
+    </comp>
+    <comp lib="6" loc="(52,768)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Set Reset back to 0 and restart ticks. Open fracn or acc in the sidebar to show the logic."/>
+    </comp>
+    <comp lib="6" loc="(60,484)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Output pulses"/>
+    </comp>
+    <comp lib="6" loc="(60,507)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Stops at 16 (10 hex)"/>
+    </comp>
+    <comp lib="6" loc="(720,484)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Expected clocks"/>
+    </comp>
+    <comp lib="6" loc="(720,507)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Target = 16N + F"/>
+    </comp>
+    <comp lib="6" loc="(760,167)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 20"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Run status"/>
+    </comp>
+    <comp lib="6" loc="(760,215)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Output pulse"/>
+    </comp>
+    <comp lib="6" loc="(760,245)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Done"/>
+    </comp>
+    <comp lib="6" loc="(760,275)" name="Text">
+      <a name="color" val="#203c5a"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Pass"/>
+    </comp>
+    <comp lib="6" loc="(880,215)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="One pulse per interval"/>
+    </comp>
+    <comp lib="6" loc="(880,245)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Measurement stopped at 16 pulses"/>
+    </comp>
+    <comp lib="6" loc="(880,275)" name="Text">
+      <a name="color" val="#445771"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Clock count matches the target"/>
+    </comp>
+    <comp loc="(340,170)" name="fracn"/>
+    <wire from="(130,590)" to="(130,600)"/>
+    <wire from="(130,600)" to="(150,600)"/>
+    <wire from="(140,610)" to="(140,630)"/>
+    <wire from="(150,600)" to="(150,630)"/>
+    <wire from="(160,650)" to="(160,670)"/>
+    <wire from="(230,210)" to="(340,210)"/>
+    <wire from="(230,240)" to="(340,240)"/>
+    <wire from="(230,270)" to="(340,270)"/>
+    <wire from="(230,300)" to="(340,300)"/>
+    <wire from="(230,330)" to="(340,330)"/>
+    <wire from="(410,590)" to="(410,610)"/>
+    <wire from="(410,610)" to="(460,610)"/>
+    <wire from="(460,590)" to="(460,600)"/>
+    <wire from="(460,600)" to="(470,600)"/>
+    <wire from="(460,610)" to="(460,630)"/>
+    <wire from="(470,600)" to="(470,630)"/>
+    <wire from="(480,600)" to="(480,630)"/>
+    <wire from="(480,600)" to="(510,600)"/>
+    <wire from="(490,650)" to="(490,670)"/>
+    <wire from="(510,590)" to="(510,600)"/>
+    <wire from="(580,210)" to="(730,210)"/>
+    <wire from="(580,240)" to="(730,240)"/>
+    <wire from="(580,270)" to="(730,270)"/>
+    <wire from="(580,300)" to="(620,300)"/>
+    <wire from="(580,330)" to="(620,330)"/>
+    <wire from="(580,360)" to="(620,360)"/>
+    <wire from="(660,300)" to="(680,300)"/>
+    <wire from="(740,590)" to="(740,610)"/>
+    <wire from="(740,610)" to="(790,610)"/>
+    <wire from="(790,590)" to="(790,600)"/>
+    <wire from="(790,600)" to="(800,600)"/>
+    <wire from="(790,610)" to="(790,630)"/>
+    <wire from="(80,590)" to="(80,610)"/>
+    <wire from="(80,610)" to="(140,610)"/>
+    <wire from="(800,600)" to="(800,630)"/>
+    <wire from="(810,600)" to="(810,630)"/>
+    <wire from="(810,600)" to="(840,600)"/>
+    <wire from="(820,650)" to="(820,670)"/>
+    <wire from="(840,590)" to="(840,600)"/>
+  </circuit>
+  <circuit name="fracn">
+    <a name="appearance" val="custom"/>
+    <a name="circuit" val="fracn"/>
+    <a name="simulationFrequency" val="64.0"/>
+    <appear>
+      <rect fill="#142e49" height="230" stroke="#142e49" stroke-width="2" width="240" x="100" y="100"/>
+      <rect fill="#214566" height="38" stroke="#214566" width="240" x="100" y="100"/>
+      <text dominant-baseline="central" fill="#ffffff" font-family="SansSerif" font-size="19" font-weight="bold" text-anchor="start" x="116" y="125">Divider core</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="start" x="112" y="144">Clock</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="start" x="112" y="174">Reset</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="start" x="112" y="204">Custom</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="start" x="112" y="234">N</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="start" x="112" y="264">F</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="end" x="328" y="144">Pulse</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="end" x="328" y="174">Done</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="end" x="328" y="204">Pass</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="end" x="328" y="234">Pulses</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="end" x="328" y="264">Clocks</text>
+      <text dominant-baseline="central" fill="#d2e3fa" font-family="SansSerif" font-size="12" text-anchor="end" x="328" y="294">Target</text>
+      <text dominant-baseline="central" fill="#ffffff" font-family="SansSerif" font-size="19" font-weight="bold" text-anchor="middle" x="220" y="310">N + F/16</text>
+      <circ-anchor facing="east" height="6" width="6" x="97" y="97"/>
+      <circ-port height="10" pin="110,225" width="10" x="335" y="135"/>
+      <circ-port height="10" pin="245,225" width="10" x="335" y="165"/>
+      <circ-port height="10" pin="380,225" width="10" x="335" y="195"/>
+      <circ-port height="10" pin="540,225" width="10" x="335" y="225"/>
+      <circ-port height="10" pin="720,225" width="10" x="335" y="255"/>
+      <circ-port height="10" pin="930,225" width="10" x="335" y="285"/>
+      <circ-port height="8" pin="100,150" width="8" x="96" y="136"/>
+      <circ-port height="8" pin="245,150" width="8" x="96" y="166"/>
+      <circ-port height="8" pin="390,150" width="8" x="96" y="196"/>
+      <circ-port height="8" pin="575,150" width="8" x="96" y="226"/>
+      <circ-port height="8" pin="750,150" width="8" x="96" y="256"/>
+    </appear>
+    <comp lib="0" loc="(100,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="INPUT_CLK"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+    </comp>
+    <comp lib="0" loc="(1040,765)" name="Tunnel">
+      <a name="label" val="PASS_SIG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(105,815)" name="Tunnel">
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(110,225)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="OUT"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(110,550)" name="Tunnel">
+      <a name="label" val="MINUS1"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(115,355)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CUSTOM_CFG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(115,645)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(115,700)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="EXPECT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(120,150)" name="Tunnel">
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(135,355)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="12"/>
+    </comp>
+    <comp lib="0" loc="(135,700)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit10" val="1"/>
+      <a name="bit11" val="1"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="bit8" val="1"/>
+      <a name="bit9" val="1"/>
+      <a name="incoming" val="12"/>
+    </comp>
+    <comp lib="0" loc="(155,470)" name="Tunnel">
+      <a name="label" val="VALID"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(155,595)" name="Tunnel">
+      <a name="label" val="EXPECT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(155,635)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(155,815)" name="Constant">
+      <a name="value" val="0x0"/>
+    </comp>
+    <comp lib="0" loc="(175,815)" name="Tunnel">
+      <a name="label" val="ZERO"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(185,325)" name="Tunnel">
+      <a name="label" val="F_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(185,355)" name="Tunnel">
+      <a name="label" val="N_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(185,670)" name="Tunnel">
+      <a name="label" val="F_ACT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(185,700)" name="Tunnel">
+      <a name="label" val="N_ACT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(190,775)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="DONE_SIG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(195,390)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="DEMO_CFG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(195,430)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CUSTOM_CFG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(195,530)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="READY"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(200,735)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="READY"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(205,490)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="VALID"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(225,225)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="DONE_SIG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(235,450)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CUSTOM_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(235,585)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(235,615)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CAPTURE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(245,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="RESET"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+    </comp>
+    <comp lib="0" loc="(245,225)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="DONE"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(265,150)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(270,355)" name="Constant">
+      <a name="value" val="0x48"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(275,410)" name="Tunnel">
+      <a name="label" val="SELECTED"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(275,645)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(290,355)" name="Tunnel">
+      <a name="label" val="DEMO_CFG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(290,755)" name="Tunnel">
+      <a name="label" val="RUN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(295,510)" name="Tunnel">
+      <a name="label" val="CAPTURE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(315,595)" name="Tunnel">
+      <a name="label" val="READY"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(315,635)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(360,225)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="PASS_SIG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(380,225)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="PASS"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+    </comp>
+    <comp lib="0" loc="(390,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="CUSTOM"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+    </comp>
+    <comp lib="0" loc="(405,365)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(405,405)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="F_ACT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(405,510)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="N_ACT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(405,550)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="NEG_ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(405,745)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(405,785)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="LIMIT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(410,150)" name="Tunnel">
+      <a name="label" val="CUSTOM_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(415,640)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="TC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(415,680)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="COUNT_EN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(425,660)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ZERO8"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(455,345)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="ZERO"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(455,425)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="C4"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(455,490)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="C4"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(455,620)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(455,710)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(495,530)" name="Tunnel">
+      <a name="label" val="LIMIT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(495,660)" name="Tunnel">
+      <a name="label" val="COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(495,700)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(505,415)" name="Tunnel">
+      <a name="label" val="NEXT_ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(505,735)" name="Tunnel">
+      <a name="label" val="AT_LIMIT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(520,225)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="PULSE_COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(540,225)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="PULSES"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+      <a name="radix" val="16"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(575,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="N"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(575,840)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="AT_LIMIT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(585,715)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RUN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(585,755)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="AT_LIMIT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(585,800)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RUN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(595,150)" name="Tunnel">
+      <a name="label" val="N_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(595,375)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="NEXT_ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(595,405)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="TC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(605,530)" name="Constant">
+      <a name="value" val="0xff"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(605,660)" name="Constant">
+      <a name="value" val="0x0"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(625,530)" name="Tunnel">
+      <a name="label" val="NEG_ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(625,660)" name="Tunnel">
+      <a name="label" val="ZERO8"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(635,435)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(65,460)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SELECTED"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(65,500)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MINUS1"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(675,385)" name="Tunnel">
+      <a name="label" val="ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(675,425)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(675,735)" name="Tunnel">
+      <a name="label" val="TC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(675,820)" name="Tunnel">
+      <a name="label" val="COUNT_EN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(700,225)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLK_COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(720,225)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="CLK_CNT"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+      <a name="radix" val="16"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(75,585)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SELECTED"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(75,615)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CAPTURE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(750,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="F"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(770,150)" name="Tunnel">
+      <a name="label" val="F_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(775,600)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="PULSE_COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(775,640)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SIXTEEN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(775,720)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLK_COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(775,760)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="EXPECT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(785,360)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ZERO"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(785,400)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="RUN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(785,500)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ZERO"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(785,540)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="TC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(795,380)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ZERO12"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(795,520)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ZERO5"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(825,340)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(825,430)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(825,480)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(825,570)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(85,815)" name="Constant"/>
+    <comp lib="0" loc="(865,380)" name="Tunnel">
+      <a name="label" val="CLK_COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(865,420)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(865,520)" name="Tunnel">
+      <a name="label" val="PULSE_COUNT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(865,560)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(865,620)" name="Tunnel">
+      <a name="label" val="DONE_SIG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(875,710)" name="Tunnel">
+      <a name="label" val="COUNT_OK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(90,225)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="TC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(90,550)" name="Constant">
+      <a name="value" val="0x1f"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(910,225)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="EXPECT"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(930,225)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="EXPECTED"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+      <a name="radix" val="16"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(950,745)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="DONE_SIG"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(950,785)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="COUNT_OK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(970,380)" name="Constant">
+      <a name="value" val="0x0"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(970,520)" name="Constant">
+      <a name="value" val="0x0"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(970,620)" name="Constant">
+      <a name="value" val="0x10"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(990,380)" name="Tunnel">
+      <a name="label" val="ZERO12"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="0" loc="(990,520)" name="Tunnel">
+      <a name="label" val="ZERO5"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(990,620)" name="Tunnel">
+      <a name="label" val="SIXTEEN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="1" loc="(1020,765)" name="AND Gate"/>
+    <comp lib="1" loc="(270,755)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(275,510)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="1" loc="(655,735)" name="AND Gate"/>
+    <comp lib="1" loc="(655,820)" name="AND Gate">
+      <a name="negate1" val="true"/>
+    </comp>
+    <comp lib="2" loc="(255,410)" name="Multiplexer">
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="3" loc="(135,480)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="3" loc="(475,385)" name="Adder">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="3" loc="(475,530)" name="Adder"/>
+    <comp lib="3" loc="(475,765)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+    </comp>
+    <comp lib="3" loc="(845,620)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="3" loc="(845,740)" name="Comparator">
+      <a name="mode" val="unsigned"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="4" loc="(135,595)" name="Register">
+      <a name="appearance" val="classic"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="4" loc="(295,595)" name="Register">
+      <a name="appearance" val="classic"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="4" loc="(475,660)" name="Counter">
+      <a name="appearance" val="classic"/>
+    </comp>
+    <comp lib="4" loc="(655,385)" name="Register">
+      <a name="appearance" val="classic"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="4" loc="(845,380)" name="Counter">
+      <a name="appearance" val="classic"/>
+      <a name="max" val="0xfff"/>
+      <a name="width" val="12"/>
+    </comp>
+    <comp lib="4" loc="(845,520)" name="Counter">
+      <a name="appearance" val="classic"/>
+      <a name="max" val="0x1f"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="6" loc="(365,282)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif bold 17"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="2  Fraction and period"/>
+    </comp>
+    <comp lib="6" loc="(365,305)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Carry selects N + 1 for the current interval."/>
+    </comp>
+    <comp lib="6" loc="(50,282)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif bold 17"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="1  Configuration"/>
+    </comp>
+    <comp lib="6" loc="(50,305)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Latch N and F on the first valid clock."/>
+    </comp>
+    <comp lib="6" loc="(50,35)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 27"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Fractional-N Divider Core"/>
+    </comp>
+    <comp lib="6" loc="(50,62)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="View the internal signals here, or run the live demo from Dashboard."/>
+    </comp>
+    <comp lib="6" loc="(50,84)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Clock, configuration and results are connected to the Dashboard tab."/>
+    </comp>
+    <comp lib="6" loc="(50,877)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="OUT goes high for one input clock. The checker holds both hex readings until reset."/>
+    </comp>
+    <comp lib="6" loc="(755,282)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif bold 17"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="3  Automatic checker"/>
+    </comp>
+    <comp lib="6" loc="(755,305)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Stop at 16 pulses. Expect 16N + F input clocks."/>
+    </comp>
+    <comp lib="6" loc="(755,827)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 13"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Demo result: 16 pulses and 72 clocks (048 hex)."/>
+    </comp>
+    <wire from="(100,150)" to="(120,150)"/>
+    <wire from="(1020,765)" to="(1040,765)"/>
+    <wire from="(115,355)" to="(135,355)"/>
+    <wire from="(115,615)" to="(115,645)"/>
+    <wire from="(115,700)" to="(135,700)"/>
+    <wire from="(125,615)" to="(125,635)"/>
+    <wire from="(125,635)" to="(155,635)"/>
+    <wire from="(135,470)" to="(155,470)"/>
+    <wire from="(135,595)" to="(155,595)"/>
+    <wire from="(155,335)" to="(165,335)"/>
+    <wire from="(155,345)" to="(165,345)"/>
+    <wire from="(155,680)" to="(165,680)"/>
+    <wire from="(155,690)" to="(165,690)"/>
+    <wire from="(155,815)" to="(175,815)"/>
+    <wire from="(165,325)" to="(165,335)"/>
+    <wire from="(165,325)" to="(185,325)"/>
+    <wire from="(165,345)" to="(165,355)"/>
+    <wire from="(165,355)" to="(185,355)"/>
+    <wire from="(165,670)" to="(165,680)"/>
+    <wire from="(165,670)" to="(185,670)"/>
+    <wire from="(165,690)" to="(165,700)"/>
+    <wire from="(165,700)" to="(185,700)"/>
+    <wire from="(190,775)" to="(210,775)"/>
+    <wire from="(195,390)" to="(215,390)"/>
+    <wire from="(195,430)" to="(215,430)"/>
+    <wire from="(195,530)" to="(215,530)"/>
+    <wire from="(200,735)" to="(220,735)"/>
+    <wire from="(205,490)" to="(225,490)"/>
+    <wire from="(215,390)" to="(215,400)"/>
+    <wire from="(215,400)" to="(225,400)"/>
+    <wire from="(215,420)" to="(215,430)"/>
+    <wire from="(215,420)" to="(225,420)"/>
+    <wire from="(225,225)" to="(245,225)"/>
+    <wire from="(235,430)" to="(235,450)"/>
+    <wire from="(235,585)" to="(255,585)"/>
+    <wire from="(235,615)" to="(255,615)"/>
+    <wire from="(245,150)" to="(265,150)"/>
+    <wire from="(255,410)" to="(275,410)"/>
+    <wire from="(255,585)" to="(255,595)"/>
+    <wire from="(255,595)" to="(265,595)"/>
+    <wire from="(255,605)" to="(255,615)"/>
+    <wire from="(255,605)" to="(265,605)"/>
+    <wire from="(270,355)" to="(290,355)"/>
+    <wire from="(270,755)" to="(290,755)"/>
+    <wire from="(275,510)" to="(295,510)"/>
+    <wire from="(275,615)" to="(275,645)"/>
+    <wire from="(285,615)" to="(285,635)"/>
+    <wire from="(285,635)" to="(315,635)"/>
+    <wire from="(295,595)" to="(315,595)"/>
+    <wire from="(360,225)" to="(380,225)"/>
+    <wire from="(390,150)" to="(410,150)"/>
+    <wire from="(405,365)" to="(425,365)"/>
+    <wire from="(405,405)" to="(425,405)"/>
+    <wire from="(405,510)" to="(425,510)"/>
+    <wire from="(405,550)" to="(425,550)"/>
+    <wire from="(405,745)" to="(425,745)"/>
+    <wire from="(405,785)" to="(425,785)"/>
+    <wire from="(415,640)" to="(435,640)"/>
+    <wire from="(415,680)" to="(435,680)"/>
+    <wire from="(425,365)" to="(425,375)"/>
+    <wire from="(425,375)" to="(435,375)"/>
+    <wire from="(425,395)" to="(425,405)"/>
+    <wire from="(425,395)" to="(435,395)"/>
+    <wire from="(425,510)" to="(425,520)"/>
+    <wire from="(425,520)" to="(435,520)"/>
+    <wire from="(425,540)" to="(425,550)"/>
+    <wire from="(425,540)" to="(435,540)"/>
+    <wire from="(425,660)" to="(445,660)"/>
+    <wire from="(425,745)" to="(425,755)"/>
+    <wire from="(425,755)" to="(435,755)"/>
+    <wire from="(425,775)" to="(425,785)"/>
+    <wire from="(425,775)" to="(435,775)"/>
+    <wire from="(435,640)" to="(435,650)"/>
+    <wire from="(435,650)" to="(445,650)"/>
+    <wire from="(435,670)" to="(435,680)"/>
+    <wire from="(435,670)" to="(445,670)"/>
+    <wire from="(455,345)" to="(455,365)"/>
+    <wire from="(455,405)" to="(455,425)"/>
+    <wire from="(455,490)" to="(455,510)"/>
+    <wire from="(455,620)" to="(455,640)"/>
+    <wire from="(455,680)" to="(455,710)"/>
+    <wire from="(465,680)" to="(465,700)"/>
+    <wire from="(465,700)" to="(495,700)"/>
+    <wire from="(475,385)" to="(485,385)"/>
+    <wire from="(475,530)" to="(495,530)"/>
+    <wire from="(475,660)" to="(495,660)"/>
+    <wire from="(475,765)" to="(485,765)"/>
+    <wire from="(485,385)" to="(485,415)"/>
+    <wire from="(485,415)" to="(505,415)"/>
+    <wire from="(485,735)" to="(485,765)"/>
+    <wire from="(485,735)" to="(505,735)"/>
+    <wire from="(520,225)" to="(540,225)"/>
+    <wire from="(575,150)" to="(595,150)"/>
+    <wire from="(575,840)" to="(595,840)"/>
+    <wire from="(585,715)" to="(605,715)"/>
+    <wire from="(585,755)" to="(605,755)"/>
+    <wire from="(585,800)" to="(605,800)"/>
+    <wire from="(595,375)" to="(615,375)"/>
+    <wire from="(595,405)" to="(615,405)"/>
+    <wire from="(605,530)" to="(625,530)"/>
+    <wire from="(605,660)" to="(625,660)"/>
+    <wire from="(615,375)" to="(615,385)"/>
+    <wire from="(615,385)" to="(625,385)"/>
+    <wire from="(615,395)" to="(615,405)"/>
+    <wire from="(615,395)" to="(625,395)"/>
+    <wire from="(635,405)" to="(635,435)"/>
+    <wire from="(645,405)" to="(645,425)"/>
+    <wire from="(645,425)" to="(675,425)"/>
+    <wire from="(65,460)" to="(85,460)"/>
+    <wire from="(65,500)" to="(85,500)"/>
+    <wire from="(655,385)" to="(675,385)"/>
+    <wire from="(655,735)" to="(675,735)"/>
+    <wire from="(655,820)" to="(675,820)"/>
+    <wire from="(700,225)" to="(720,225)"/>
+    <wire from="(75,585)" to="(95,585)"/>
+    <wire from="(75,615)" to="(95,615)"/>
+    <wire from="(750,150)" to="(770,150)"/>
+    <wire from="(775,600)" to="(795,600)"/>
+    <wire from="(775,640)" to="(795,640)"/>
+    <wire from="(775,720)" to="(795,720)"/>
+    <wire from="(775,760)" to="(795,760)"/>
+    <wire from="(785,360)" to="(805,360)"/>
+    <wire from="(785,400)" to="(805,400)"/>
+    <wire from="(785,500)" to="(805,500)"/>
+    <wire from="(785,540)" to="(805,540)"/>
+    <wire from="(795,380)" to="(815,380)"/>
+    <wire from="(795,520)" to="(815,520)"/>
+    <wire from="(795,600)" to="(795,610)"/>
+    <wire from="(795,610)" to="(805,610)"/>
+    <wire from="(795,630)" to="(795,640)"/>
+    <wire from="(795,630)" to="(805,630)"/>
+    <wire from="(795,720)" to="(795,730)"/>
+    <wire from="(795,730)" to="(805,730)"/>
+    <wire from="(795,750)" to="(795,760)"/>
+    <wire from="(795,750)" to="(805,750)"/>
+    <wire from="(805,360)" to="(805,370)"/>
+    <wire from="(805,370)" to="(815,370)"/>
+    <wire from="(805,390)" to="(805,400)"/>
+    <wire from="(805,390)" to="(815,390)"/>
+    <wire from="(805,500)" to="(805,510)"/>
+    <wire from="(805,510)" to="(815,510)"/>
+    <wire from="(805,530)" to="(805,540)"/>
+    <wire from="(805,530)" to="(815,530)"/>
+    <wire from="(825,340)" to="(825,360)"/>
+    <wire from="(825,400)" to="(825,430)"/>
+    <wire from="(825,480)" to="(825,500)"/>
+    <wire from="(825,540)" to="(825,570)"/>
+    <wire from="(835,400)" to="(835,420)"/>
+    <wire from="(835,420)" to="(865,420)"/>
+    <wire from="(835,540)" to="(835,560)"/>
+    <wire from="(835,560)" to="(865,560)"/>
+    <wire from="(845,380)" to="(865,380)"/>
+    <wire from="(845,520)" to="(865,520)"/>
+    <wire from="(845,620)" to="(865,620)"/>
+    <wire from="(845,740)" to="(855,740)"/>
+    <wire from="(85,460)" to="(85,470)"/>
+    <wire from="(85,470)" to="(95,470)"/>
+    <wire from="(85,490)" to="(85,500)"/>
+    <wire from="(85,490)" to="(95,490)"/>
+    <wire from="(85,815)" to="(105,815)"/>
+    <wire from="(855,710)" to="(855,740)"/>
+    <wire from="(855,710)" to="(875,710)"/>
+    <wire from="(90,225)" to="(110,225)"/>
+    <wire from="(90,550)" to="(110,550)"/>
+    <wire from="(910,225)" to="(930,225)"/>
+    <wire from="(95,585)" to="(95,595)"/>
+    <wire from="(95,595)" to="(105,595)"/>
+    <wire from="(95,605)" to="(105,605)"/>
+    <wire from="(95,605)" to="(95,615)"/>
+    <wire from="(950,745)" to="(970,745)"/>
+    <wire from="(950,785)" to="(970,785)"/>
+    <wire from="(970,380)" to="(990,380)"/>
+    <wire from="(970,520)" to="(990,520)"/>
+    <wire from="(970,620)" to="(990,620)"/>
+  </circuit>
+  <circuit name="acc">
+    <a name="circuit" val="acc"/>
+    <a name="simulationFrequency" val="2.0"/>
+    <comp lib="0" loc="(100,150)" name="Clock">
+      <a name="label" val="INPUT_CLK"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="labelloc" val="north"/>
+    </comp>
+    <comp lib="0" loc="(120,150)" name="Tunnel">
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(200,320)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(200,360)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="F_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(235,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="RESET"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+    </comp>
+    <comp lib="0" loc="(250,300)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="ZERO"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(250,380)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="C4"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(255,150)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(300,370)" name="Tunnel">
+      <a name="label" val="NEXT_ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(380,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="label" val="F"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(400,150)" name="Tunnel">
+      <a name="label" val="F_IN"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(405,330)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="NEXT_ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(405,360)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(445,390)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="CLK"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(485,340)" name="Tunnel">
+      <a name="label" val="ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(485,380)" name="Tunnel">
+      <a name="label" val="RST"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(520,150)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="ACC"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(540,150)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="ACC_VALUE"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="output" val="true"/>
+      <a name="radix" val="16"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(600,315)" name="Constant">
+      <a name="value" val="0x0"/>
+    </comp>
+    <comp lib="0" loc="(600,375)" name="Constant"/>
+    <comp lib="0" loc="(620,315)" name="Tunnel">
+      <a name="label" val="ZERO"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(620,375)" name="Tunnel">
+      <a name="label" val="ONE"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="0" loc="(660,150)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="C4"/>
+      <a name="labelfont" val="SansSerif plain 11"/>
+    </comp>
+    <comp lib="3" loc="(270,340)" name="Adder">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="4" loc="(465,340)" name="Register">
+      <a name="appearance" val="classic"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="5" loc="(680,150)" name="LED">
+      <a name="color" val="#2869cc"/>
+      <a name="label" val="CARRY"/>
+      <a name="labelcolor" val="#182b42"/>
+      <a name="labelfont" val="SansSerif bold 13"/>
+      <a name="labelloc" val="north"/>
+    </comp>
+    <comp lib="6" loc="(50,240)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif bold 17"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="ACC(next) = (ACC + F) mod 16"/>
+    </comp>
+    <comp lib="6" loc="(50,38)" name="Text">
+      <a name="color" val="#142e49"/>
+      <a name="font" val="SansSerif bold 26"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="4-bit Fraction Accumulator"/>
+    </comp>
+    <comp lib="6" loc="(50,470)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Over 16 rising edges, the adder carries exactly F times."/>
+    </comp>
+    <comp lib="6" loc="(50,67)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="Set F and step the clock. For F = 4, ACC cycles through 0, 4, 8, C."/>
+    </comp>
+    <comp lib="6" loc="(50,90)" name="Text">
+      <a name="color" val="#263b53"/>
+      <a name="font" val="SansSerif plain 15"/>
+      <a name="halign" val="left"/>
+      <a name="text" val="CARRY goes high before the rising edge that wraps ACC to zero."/>
+    </comp>
+    <wire from="(100,150)" to="(120,150)"/>
+    <wire from="(200,320)" to="(220,320)"/>
+    <wire from="(200,360)" to="(220,360)"/>
+    <wire from="(220,320)" to="(220,330)"/>
+    <wire from="(220,330)" to="(230,330)"/>
+    <wire from="(220,350)" to="(220,360)"/>
+    <wire from="(220,350)" to="(230,350)"/>
+    <wire from="(235,150)" to="(255,150)"/>
+    <wire from="(250,300)" to="(250,320)"/>
+    <wire from="(250,360)" to="(250,380)"/>
+    <wire from="(270,340)" to="(280,340)"/>
+    <wire from="(280,340)" to="(280,370)"/>
+    <wire from="(280,370)" to="(300,370)"/>
+    <wire from="(380,150)" to="(400,150)"/>
+    <wire from="(405,330)" to="(425,330)"/>
+    <wire from="(405,360)" to="(425,360)"/>
+    <wire from="(425,330)" to="(425,340)"/>
+    <wire from="(425,340)" to="(435,340)"/>
+    <wire from="(425,350)" to="(425,360)"/>
+    <wire from="(425,350)" to="(435,350)"/>
+    <wire from="(445,360)" to="(445,390)"/>
+    <wire from="(455,360)" to="(455,380)"/>
+    <wire from="(455,380)" to="(485,380)"/>
+    <wire from="(465,340)" to="(485,340)"/>
+    <wire from="(520,150)" to="(540,150)"/>
+    <wire from="(600,315)" to="(620,315)"/>
+    <wire from="(600,375)" to="(620,375)"/>
+    <wire from="(660,150)" to="(680,150)"/>
+  </circuit>
+</project>
