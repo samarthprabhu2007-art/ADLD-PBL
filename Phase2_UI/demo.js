@@ -1,12 +1,12 @@
 // demo.js -- the Board demo page: live board or practice simulation, shown on the twin.
 import { Chip } from './chip.js';
-import { openLiveTrace } from './dashboard.js';
-import { PacketDecoder, withFrequency } from './telemetry.js';
+import { followLive, updateFeed } from './dashboard.js';
+import { idealGain, lowestScore, PacketDecoder, withFrequency } from './telemetry.js';
 import { Twin } from './twin.js';
 
 const $ = Object.fromEntries([...document.querySelectorAll('#demo [id]')].map(node => [node.id, node]));
 const WINDOW = 1000;   // ms of live samples that must agree before a step passes
-const HISTORY = 5000;  // ms kept for the signal trace
+const HISTORY = 10_000;  // ms of board data kept for the signals page
 const PHOTO = 'Seen on the board, 22 Dec';
 const STEPS = [
   { id: '400', switches: [4], title: '400 kHz',
@@ -25,8 +25,8 @@ const STEPS = [
 
 const state = {
   mode: 'practice', chosen: false, link: { status: 'absent', port: null }, step: STEPS[0],
-  live: [], decoder: new PacketDecoder(), lastData: 0, resetAt: 0, streaming: false,
-  practice: { on: new Set(), samples: [], pressed: 0 },
+  live: [], history: [], decoder: new PacketDecoder(), lastData: 0, resetAt: 0, streaming: false,
+  practice: { on: new Set(), samples: [], history: [], time: 0, pressed: 0 },
 };
 const evidence = JSON.parse(localStorage.getItem('adldsee-evidence') || '{}');
 
@@ -63,7 +63,20 @@ function litLeds(meter, locked) {
 
 const chip = new Chip(decode(state.practice.on));
 function runPractice() {
-  state.practice.samples = chip.run(4_000_000).map(withFrequency);
+  const { practice } = state;
+  practice.samples = chip.run(4_000_000).map(withFrequency);
+  // Keep the last six changes for the signals page, on one continuous time line.
+  practice.history = [...practice.history, ...practice.samples.map(row => ({ ...row, time: ++practice.time }))].slice(-240);
+}
+
+function feedSignals() {
+  const real = state.mode === 'live';
+  updateFeed({
+    real, receiving: real ? performance.now() - state.lastData < 600 : true,
+    samples: real ? state.history : state.practice.history,
+    label: real ? `Live from your board on ${state.link.port}` : 'Practice simulation',
+    kind: real ? 'Live board' : 'Practice simulation',
+  });
 }
 
 function current() {
@@ -87,7 +100,10 @@ function verdict(view) {
     }[state.link.status] || 'The board is connected but sends nothing. Let go of the middle button and check the DONE light. If DONE is off, load ADLDSEE.bit in Vivado again.';
     return { kind: 'wait', text: help };
   }
-  if (!same(view.last, want)) return { kind: 'wait', text: 'Move the marked switches first.' };
+  if (!same(view.last, want)) {
+    const low = !view.last.locked && (view.last.n === 1 || view.last.n === 2);
+    return { kind: 'wait', text: `Move the marked switches first.${low ? ` N = ${view.last.n} is too low for this design to lock, so LED 1 is off. It needs N = 3 or more.` : ''}` };
+  }
   if (!view.live && view.on.has(16)) return { kind: 'bad', text: 'Switch 16 selects an outside reference that is not connected. Turn it off.' };
   if (view.live && view.recent.at(-1).time - view.recent[0].time < WINDOW - 5) return { kind: 'wait', text: 'Measuring for one second…' };
   const target = targetKhz(want);
@@ -166,13 +182,13 @@ function drawInside(view) {
   setText($['in-error'], `${last.error} ${Math.abs(last.error) === 1 ? 'tick' : 'ticks'}`);
   setText($['in-lms'], !last.lms ? 'Off (switch 15)' : last.f ? `${last.gain.toFixed(0)} ticks learnt` : 'Not needed');
   setText($['in-lms-note'], !last.f ? 'Whole numbers have no wobble. Try 425 kHz to see it learn.' : last.lms
-    ? `A fraction causes a regular wobble. This block learns its size and removes it. The ideal value here is ${(100_000 / targetKhz(last)).toFixed(0)}.`
+    ? `A fraction causes a regular wobble. This block learns its size and removes it. The ideal value here is ${idealGain(targetKhz(last)).toFixed(0)}.`
     : 'Without it, the wobble from the fraction stays in the error.');
   setText($['in-dco'], `${khz(Number(last.frequency.toFixed(1)))} kHz`);
   setText($['in-word'], last.fcw.toLocaleString('en-US'));
   // The packet has the largest error of each ms, which bounds the lowest score in that time.
   const peak = Math.max(...view.recent.slice(-20).map(row => row.peak));
-  const score = 28 - 2 * Math.min(peak, 15) - 2 * Math.min(2 * peak, 15);
+  const score = lowestScore(peak);
   setText($['in-lock'], last.locked ? 'Locked' : 'Not locked');
   setText($['in-score'], score > 0 ? `at least ${score}` : `possibly as low as ${score}`);
   setText($['in-time'], last.locked && last.acquisition ? `It locked ${last.acquisition.toFixed(2)} ms after the last change.` : '');
@@ -205,7 +221,6 @@ function draw() {
   setText($['switch-note'], view.live ? 'Move the real switches. This picture follows your board. Amber marks what to change. The board does not report switches 13, 14 and 16, so check those by eye.'
     : 'Click a switch to move it. Amber marks what to change.');
   $['set-switches'].hidden = view.live;
-  $['open-live'].hidden = !view.live || !state.live.length;
   $['mode-live'].setAttribute('aria-pressed', view.live);
   $['mode-practice'].setAttribute('aria-pressed', !view.live);
   $['source-line'].className = `source-line ${view.live ? view.receiving ? 'live' : 'lost' : ''}`;
@@ -223,6 +238,7 @@ function setMode(mode) {
   state.mode = mode;
   if (mode === 'practice' && !state.practice.samples.length) runPractice();
   draw();
+  feedSignals();
 }
 
 function changePractice(on) {
@@ -230,6 +246,7 @@ function changePractice(on) {
   chip.set(decode(on));
   runPractice();
   draw();
+  feedSignals();
 }
 
 function resetPractice() {
@@ -237,6 +254,7 @@ function resetPractice() {
   chip.reset();
   runPractice();
   draw();
+  feedSignals();
   setTimeout(draw, 280);
 }
 
@@ -262,7 +280,7 @@ $['set-switches'].addEventListener('click', () => {
 });
 $['open-live'].addEventListener('click', () => {
   location.hash = 'signals';
-  openLiveTrace(state.live.slice());
+  followLive();
 });
 $['custom-form'].addEventListener('submit', event => {
   event.preventDefault();
@@ -289,6 +307,7 @@ function showTab() {
     else link.removeAttribute('aria-current');
   }
   scrollTo(0, 0);
+  feedSignals();
 }
 addEventListener('hashchange', showTab);
 
@@ -307,8 +326,10 @@ stream.addEventListener('data', event => {
       state.live = [];
     }
     state.live.push(row);
+    state.history.push(row);
   }
-  if (state.live.length > HISTORY) state.live.splice(0, state.live.length - HISTORY);
+  if (state.live.length > 2 * WINDOW) state.live.splice(0, state.live.length - 2 * WINDOW);
+  if (state.history.length > HISTORY) state.history.splice(0, state.history.length - HISTORY);
   state.lastData = performance.now();
   if (!state.streaming) {
     state.streaming = true;
@@ -322,7 +343,11 @@ stream.addEventListener('data', event => {
   if (state.mode === 'live') draw();
 });
 stream.addEventListener('error', () => { state.link = { status: 'stopped', port: null }; });
-setInterval(() => { if (state.mode === 'live') draw(); }, 300);
+setInterval(() => {
+  if (state.mode !== 'live') return;
+  draw();
+  feedSignals();
+}, 200);
 
 const mlRows = document.getElementById('ml-rows');
 fetch('/ml_results.json').then(response => response.json()).then(results => {

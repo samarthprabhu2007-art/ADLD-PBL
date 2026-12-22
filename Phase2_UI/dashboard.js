@@ -1,4 +1,4 @@
-import { buildTrace, readCapture, readCsv } from './telemetry.js';
+import { buildTrace, idealGain, lowestScore, readCapture, readCsv } from './telemetry.js';
 import { drawCursor, drawPlot, exportPlots, PLOTS, viewport } from './scope.js';
 
 const element = id => document.getElementById(id);
@@ -12,7 +12,7 @@ const PRESETS = {
 const plots = PLOTS.map(plot => ({ ...plot, canvas: element(`${plot.key === 'error' ? 'phase' : plot.key}-chart`) }));
 const preset = $.preset;
 const position = $.position;
-const state = { trace: { samples: [], segments: [], duration: 0 }, index: 0, running: false, frame: 0, load: 0, preset: 'demo' };
+const state = { trace: { samples: [], segments: [], duration: 0 }, index: 0, running: false, frame: 0, load: 0, preset: 'live', follow: true, feed: null, rows: '' };
 const shown = (value, digits) => value == null ? '—' : Number(value.toFixed(digits)) === 0 ? (0).toFixed(digits) : value.toFixed(digits);
 const integer = new Intl.NumberFormat('en-US');
 const lmsText = value => value == null ? 'Unspecified' : value ? 'On' : 'Off';
@@ -63,22 +63,107 @@ function selectSample(index, force = false) {
   $.target.textContent = shown(row.target, 3);
   $.ppm.textContent = row.ppm > .5 ? `+${shown(row.ppm, 0)}` : shown(row.ppm, 0);
   $.ratio.textContent = `N + F/16 = ${row.n + row.f / 16}`;
-  $.lock.textContent = row.locked ? 'Locked' : 'Acquiring';
+  $.lock.textContent = row.locked ? 'Locked' : 'Not locked';
   $.lock.classList.toggle('good', row.locked);
-  $['lock-time'].textContent = row.lockMs === null ? 'Acquisition time unavailable' : row.lockMs === 0 ? 'Lock held across setting' : `Acquired in ${shown(row.lockMs, 2)} ms`;
+  $['lock-time'].textContent = !row.locked ? row.lockMs === null ? 'No lock with this setting yet' : 'Lost the lock' : row.lockMs === null ? 'Acquisition time unavailable' : row.lockMs === 0 ? 'Lock held across setting' : `Acquired in ${shown(row.lockMs, 2)} ms`;
   $.registers.textContent = `N ${row.n} · F ${row.f}`;
   $.lms.textContent = lmsText(row.lms);
   $.meter.textContent = row.meter === null ? 'Unavailable in CSV' : `${row.meter} kHz`;
   $.peak.textContent = `${row.peak} clocks`;
   $.fcw.textContent = integer.format(row.fcw);
+  drawLearning(row);
   $['phase-readout'].value = shown(row.error, 0);
   $['gain-readout'].value = shown(row.gain, 1);
   if (row.segment !== previousSegment || force) {
     $.results.rows[previousSegment]?.classList.remove('selected');
     $.results.rows[row.segment]?.classList.add('selected');
   }
-  if (!state.running) $.play.textContent = index === state.trace.samples.length - 1 ? 'Replay' : 'Play';
+  if (!state.running) showPlayLabel();
   renderCursor();
+}
+
+// What the two machine-learning blocks are doing at the selected sample.
+function drawLearning(row) {
+  const ideal = idealGain(row.target);
+  const learnt = Math.abs(row.gain - ideal) <= ideal * .15;
+  $['ml-lms'].textContent = row.lms === false ? 'Off' : row.f ? `${shown(row.gain, 0)} ticks` : 'Not needed';
+  $['ml-lms-note'].textContent = row.lms === false ? 'Switch 15 is on, so the wobble is not removed'
+    : !row.f ? 'A whole number has no wobble to learn'
+      : `${learnt ? 'Learnt' : 'Still learning'}. The ideal value is ${shown(ideal, 0)}`;
+  $['ml-error'].textContent = `${shown(row.error, 0)} ${Math.abs(row.error) === 1 ? 'tick' : 'ticks'}`;
+  $['ml-error-note'].textContent = `Largest in the last millisecond: ${row.peak}`;
+  const score = lowestScore(row.peak);
+  $['ml-score'].textContent = score > 0 ? `${score} or more` : `down to ${score}`;
+  $['ml-score'].classList.toggle('good', score > 0);
+}
+
+function showPlayLabel() {
+  const live = state.preset === 'live';
+  $.play.textContent = live ? state.follow ? 'Freeze' : 'Go live'
+    : state.index === state.trace.samples.length - 1 ? 'Replay' : 'Play';
+  $.speed.hidden = live;
+}
+
+function showSource() {
+  const live = state.preset === 'live';
+  const feed = state.feed;
+  const [kind, text] = !live ? ['recorded', 'Recorded trace. It does not follow the board.']
+    : !state.follow ? ['recorded', 'Frozen. Press Go live to follow the switches again.']
+      : !feed?.receiving ? ['lost', 'Waiting for data from the board']
+        : feed.real ? ['live', 'Live from your board. Move a switch and watch this page change.']
+          : ['practice', 'Following Practice, a simulation. Move switches on the Board demo page.'];
+  if ($['signal-source'].textContent !== text) $['signal-source'].textContent = text;
+  $['signal-source'].className = `signal-source ${kind}`;
+  $['back-live'].hidden = live && state.follow;
+}
+
+function showLiveTrace() {
+  const { samples, label, kind } = state.feed;
+  if (!samples.length) return;
+  const start = samples[0].time - 1;
+  state.trace = { ...buildTrace([{ label, samples: samples.map(row => ({ ...row, time: row.time - start })) }]), label, kind };
+  position.max = state.trace.samples.length - 1;
+  for (const control of [position, $.play, $.restart, $.export, $['save-plots']]) control.disabled = false;
+  $['trace-label'].textContent = label;
+  $['source-note'].textContent = `${kind} · last ${state.trace.duration >= 1000 ? `${shown(state.trace.duration / 1000, 0)} s` : `${shown(state.trace.duration, 0)} ms`}`;
+  $['packet-stats'].hidden = true;
+  // Rebuild the table only when a result changes, so its buttons stay clickable.
+  const rows = state.trace.segments.map(({ sample, result }) => [sample.n, sample.f, sample.lms, result]).join(';');
+  if (rows !== state.rows) {
+    state.rows = rows;
+    renderResults();
+  }
+  state.index = state.trace.samples.length - 1;
+  rebuildPlots();
+  selectSample(state.index, true);
+}
+
+// demo.js calls this a few times a second with the newest board or practice samples.
+export function updateFeed(feed) {
+  state.feed = feed;
+  if (state.preset === 'live' && state.follow && feed.receiving && !$['frequency-chart'].closest('[hidden]')) showLiveTrace();
+  showSource();
+}
+
+export function followLive() {
+  state.load++;
+  pause();
+  state.preset = 'live';
+  state.follow = true;
+  state.rows = '';
+  preset.value = 'live';
+  $['source-error'].hidden = true;
+  if (state.feed) updateFeed(state.feed);
+  showPlayLabel();
+}
+
+// Stop following so that one moment can be inspected.
+function freeze() {
+  pause();
+  if (state.preset !== 'live') return;
+  state.follow = false;
+  showSource();
+  showPlayLabel();
 }
 
 function nearestSample(target) {
@@ -96,11 +181,16 @@ function nearestSample(target) {
 function pause() {
   state.running = false;
   cancelAnimationFrame(state.frame);
-  $.play.textContent = state.index === state.trace.samples.length - 1 ? 'Replay' : 'Play';
+  showPlayLabel();
 }
 
 function play() {
   if (!state.trace.samples.length) return;
+  if (state.preset === 'live') {
+    if (state.follow) freeze();
+    else followLive();
+    return;
+  }
   if (state.running) {
     pause();
     return;
@@ -128,10 +218,12 @@ function play() {
 
 function renderResults() {
   const rows = document.createDocumentFragment();
+  const live = state.preset === 'live';
+  const names = live ? { Pass: 'Locked', Fail: 'No lock', Incomplete: 'Too short' } : {};
   for (const segment of state.trace.segments) {
     const { sample, result } = segment;
     const row = document.createElement('tr');
-    const values = [result, `${sample.n} + ${sample.f}/16`, lmsText(sample.lms), shown(sample.target, 3),
+    const values = [names[result] ?? result, `${sample.n || 256} + ${sample.f}/16`, lmsText(sample.lms), shown(sample.target, 3),
       shown(sample.frequency, 3), shown(sample.ppm, 0), shown(sample.lockMs, 2), sample.peak];
     for (const [index, value] of values.entries()) {
       const cell = row.insertCell();
@@ -142,9 +234,11 @@ function renderResults() {
     jump.type = 'button';
     jump.textContent = 'Inspect';
     jump.setAttribute('aria-label', `Inspect N ${sample.n}, F ${sample.f}, LMS ${lmsText(sample.lms)}`);
+    const number = rows.childElementCount;
     jump.addEventListener('click', () => {
-      pause();
-      selectSample(segment.passingIndex ?? segment.end);
+      freeze();
+      const segment = state.trace.segments[number];
+      if (segment) selectSample(segment.passingIndex ?? segment.end);
       position.focus();
     });
     row.insertCell().append(jump);
@@ -155,7 +249,7 @@ function renderResults() {
   const failed = state.trace.segments.filter(segment => segment.result === 'Fail').length;
   const incomplete = state.trace.segments.length - passing - failed;
   const baseline = state.trace.segments.some(segment => segment.result === 'Fail' && segment.sample.lms === false);
-  $.summary.textContent = `${passing} passed · ${failed} failed${incomplete ? ` · ${incomplete} incomplete` : ''}${baseline ? ' · LMS-off baseline included' : ''}`;
+  $.summary.textContent = live ? `Switch settings seen in this window: ${passing} locked, ${failed} without lock${incomplete ? `, ${incomplete} too short to judge` : ''}` : `${passing} passed · ${failed} failed${incomplete ? ` · ${incomplete} incomplete` : ''}${baseline ? ' · LMS-off baseline included' : ''}`;
 }
 
 function showTrace(trace, preferFractional = false) {
@@ -186,7 +280,9 @@ async function loadTrace(action, presetValue) {
     if (request !== state.load) return;
     state.preset = presetValue;
     preset.value = presetValue;
-    showTrace(trace, request === 1 && presetValue === 'demo');
+    state.rows = '';
+    showTrace(trace, presetValue === 'demo');
+    showSource();
   } catch (error) {
     if (request !== state.load) return;
     preset.value = state.preset;
@@ -212,15 +308,6 @@ function loadPreset(key) {
     }));
     return { ...buildTrace(sources), label, kind: 'Python simulation' };
   }, key);
-}
-
-// Shows the last few seconds received from the real board.
-export function openLiveTrace(samples) {
-  return loadTrace(async () => {
-    const start = samples[0].time - 1;
-    const rows = samples.map(row => ({ ...row, time: row.time - start }));
-    return { ...buildTrace([{ label: 'Live board', samples: rows }]), label: 'Recorded from the real board', kind: 'Live board' };
-  }, '');
 }
 
 function openFile(file) {
@@ -261,8 +348,12 @@ $['save-plots'].addEventListener('click', () => exportPlots(state.trace, state.t
 
 preset.prepend(new Option('Imported trace', ''));
 preset.options[0].hidden = true;
-preset.value = 'demo';
-preset.addEventListener('change', () => { if (preset.value) loadPreset(preset.value); });
+preset.value = 'live';
+preset.addEventListener('change', () => {
+  if (preset.value === 'live') followLive();
+  else if (preset.value) loadPreset(preset.value);
+});
+$['back-live'].addEventListener('click', followLive);
 $['open-file'].addEventListener('click', () => $['trace-file'].click());
 $['trace-file'].addEventListener('change', event => {
   const file = event.target.files[0];
@@ -270,14 +361,14 @@ $['trace-file'].addEventListener('change', event => {
   event.target.value = '';
 });
 $.play.addEventListener('click', play);
-$.restart.addEventListener('click', () => { pause(); selectSample(0); });
-position.addEventListener('input', () => { pause(); selectSample(Number(position.value)); });
+$.restart.addEventListener('click', () => { freeze(); selectSample(0); });
+position.addEventListener('input', () => { const index = Number(position.value); freeze(); selectSample(index); });
 for (const plot of plots) {
   plot.canvas.addEventListener('click', event => {
     if (!state.trace.samples.length || !plot.view) return;
     const { left, right, duration } = plot.view;
     const time = (event.offsetX - left) / (right - left) * duration;
-    pause();
+    freeze();
     selectSample(nearestSample(time));
   });
 }
@@ -299,4 +390,5 @@ if (document.fullscreenEnabled) {
 document.addEventListener('visibilitychange', () => { if (document.hidden && state.running) pause(); });
 const observer = new ResizeObserver(rebuildPlots);
 for (const plot of plots) observer.observe(plot.canvas);
-loadPreset('demo');
+showPlayLabel();
+showSource();

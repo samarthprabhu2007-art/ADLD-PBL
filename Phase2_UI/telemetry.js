@@ -9,6 +9,16 @@ export function withFrequency(sample) {
   return { ...sample, target, frequency, ppm: target ? (frequency - target) / target * 1e6 : null };
 }
 
+// Lowest score the lock detector can have given in a window whose largest |error| is peak.
+export function lowestScore(peak) {
+  return 28 - 2 * Math.min(peak, 15) - 2 * Math.min(2 * peak, 15);
+}
+
+// The LMS block should learn the output period, counted in 100 MHz clocks.
+export function idealGain(target) {
+  return SYSTEM_HZ / 1000 / target;
+}
+
 function fields(line) {
   return line.split(',').map(field => field.trim().replace(/^"([^"]*)"$/, '$1'));
 }

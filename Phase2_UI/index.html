@@ -54,7 +54,7 @@
       <ol id="led-row" class="led-row"></ol>
     </section>
     <section class="panel inside" aria-labelledby="inside-title">
-      <div class="panel-heading"><h2 id="inside-title">What is happening inside the chip</h2><button id="open-live" type="button">Plot the last 5 seconds</button></div>
+      <div class="panel-heading"><h2 id="inside-title">What is happening inside the chip</h2><button id="open-live" type="button">See the live signals</button></div>
       <ol class="inside-list">
         <li><h3>Your request</h3><b id="in-ask">—</b><p>The switches spell how many times faster than the reference the output must run.</p></li>
         <li><h3>Steady beat</h3><b>50 kHz</b><p>The 50 MHz clock on the board is doubled to 100 MHz, then divided by 2,000. This is the reference.</p></li>
@@ -67,24 +67,22 @@
   </main>
   <main id="signals" class="frame" hidden>
     <section class="page-head" aria-labelledby="title">
-      <div><h1 id="title">ML and signals</h1><p>What the machine learning does, and recorded traces to inspect</p></div>
+      <div><h1 id="title">ML and signals</h1><p>What the two learning blocks do as you move the switches</p></div>
       <div class="reference"><span>System clock <b>100 MHz</b></span><span>Reference <b>50 kHz</b></span></div>
     </section>
 
-    <section class="panel ml-panel" aria-labelledby="ml-title">
-      <h2 id="ml-title">Where the machine learning is</h2>
-      <div class="ml-grid">
-        <div><h3>Lock detector, trained in Python</h3><p>A perceptron, the smallest kind of neural network. It learnt from simulated runs when the loop is truly settled. Its three numbers, −2, −2 and 28, are built into the Verilog.</p>
-        <h3>LMS canceller, learns on the chip</h3><p>It keeps adjusting one number while the board runs, until the wobble caused by a fraction cancels out. In the Python model the phase error fell from 62.0 to 0.9 ticks at 425 kHz.</p></div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Lock detector test results"><table><thead><tr><th scope="col">Lock detector</th><th scope="col">Correct</th><th scope="col">False locks</th><th scope="col">Missed locks</th></tr></thead><tbody id="ml-rows"></tbody></table><p class="hint">Tested on a simulated run the model had not seen, 1,979 comparisons.</p></div>
-      </div>
-    </section>
-
+    <div class="source-bar"><p id="signal-source" class="signal-source" role="status"></p><button id="back-live" type="button" hidden>Go live</button></div>
     <dl class="readings" aria-label="Telemetry at the selected sample">
       <div><dt>DCO frequency</dt><dd><span id="frequency">—</span> <small>kHz</small></dd><p>From frequency control word</p></div>
       <div><dt>Target frequency</dt><dd><span id="target">—</span> <small>kHz</small></dd><p id="ratio">(N + F/16) × 50 kHz</p></div>
       <div><dt>Frequency error</dt><dd><span id="ppm">—</span> <small>ppm</small></dd><p>Relative to target</p></div>
-      <div><dt>PLL lock</dt><dd class="lock-value" id="lock">—</dd><p id="lock-time">Acquisition time</p></div>
+      <div><dt>Lock decision, made by ML</dt><dd class="lock-value" id="lock">—</dd><p id="lock-time">Acquisition time</p></div>
+    </dl>
+
+    <dl class="readings learning" aria-label="Machine learning at the selected sample">
+      <div><dt>LMS block has learnt</dt><dd id="ml-lms">—</dd><p id="ml-lms-note"></p></div>
+      <div><dt>Error left over</dt><dd id="ml-error">—</dd><p id="ml-error-note"></p></div>
+      <div><dt>Lock detector score</dt><dd id="ml-score">—</dd><p>Worst case this millisecond. Above 0 votes for lock, and two votes against in a row turn LED 1 off</p></div>
     </dl>
 
     <div class="workspace">
@@ -108,11 +106,11 @@
         </div>
       </section>
 
-      <aside class="rail" aria-label="Replay source and sample details">
+      <aside class="rail" aria-label="Source and sample details">
         <section class="panel source" aria-labelledby="source-title">
-          <h2 id="source-title">Replay source</h2>
-          <label for="preset">Simulation trace</label>
-          <select id="preset"><option value="demo">Frequency sweep + LMS off</option><option value="on">425 kHz · LMS on</option><option value="off">425 kHz · LMS off</option><option value="verilog">Vivado simulation packets</option></select>
+          <h2 id="source-title">Source</h2>
+          <label for="preset">Show</label>
+          <select id="preset"><option value="live">Live, follows the switches</option><optgroup label="Recorded simulations"><option value="demo">Frequency sweep + LMS off</option><option value="on">425 kHz · LMS on</option><option value="off">425 kHz · LMS off</option><option value="verilog">Vivado simulation packets</option></optgroup></select>
           <button id="open-file" type="button">Open trace file</button>
           <input id="trace-file" type="file" accept=".csv,.txt,text/plain,text/csv" hidden>
           <p class="hint">PLL CSV log or UART hex capture</p>
@@ -139,6 +137,15 @@
         <table><thead><tr><th scope="col">Result</th><th scope="col">Divider</th><th scope="col">LMS</th><th scope="col">Target (kHz)</th><th scope="col">DCO (kHz)</th><th scope="col">Error (ppm)</th><th scope="col">Lock (ms)</th><th scope="col">Peak (clocks)</th><th scope="col">Trace</th></tr></thead><tbody id="results"></tbody></table>
       </div>
       <details><summary>Pass criteria</summary><p>Lock must hold for 5 ms. At verification, frequency error must be within 1,000 ppm. UART captures also need the frequency meter within 1.5 kHz of target. CSV logs use the frequency control word and provide no independent meter reading. A segment with less than 6 ms and no passing window is marked incomplete.</p></details>
+    </section>
+
+    <section class="panel ml-panel" aria-labelledby="ml-title">
+      <h2 id="ml-title">How the learning blocks work</h2>
+      <div class="ml-grid">
+        <div><h3>Lock detector, trained in Python</h3><p>A perceptron, the smallest kind of neural network. It learnt from simulated runs when the loop is truly settled. Its three numbers, −2, −2 and 28, are built into the Verilog.</p>
+        <h3>LMS canceller, learns on the chip</h3><p>It keeps adjusting one number while the board runs, until the wobble caused by a fraction cancels out. In the Python model the phase error fell from 62.0 to 0.9 ticks at 425 kHz.</p></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Lock detector test results"><table><thead><tr><th scope="col">Lock detector</th><th scope="col">Correct</th><th scope="col">False locks</th><th scope="col">Missed locks</th></tr></thead><tbody id="ml-rows"></tbody></table><p class="hint">Fixed results from Python training, tested on 1,979 comparisons the model had not seen. They do not change with the switches.</p></div>
+      </div>
     </section>
   </main>
   <main id="vivado" class="frame" hidden>

@@ -36,9 +36,27 @@ Hold the board with the switches at the top. Count from the left. Down, towards 
 | 5 | 4, 12, 15 | 425 kHz, not locked | 2, 5, 7, 9, 10. LED 1 stays off |
 | 6 | none | 12,800 kHz | 1, 11, 14, 15. A reading of 12,799 is also right and lights more LEDs |
 
+**Always press the middle button after step 6.** Going from 12,800 kHz straight to another setting can leave the loop stuck until it is reset.
+
 LED 1 means locked. LEDs 2 to 16 are worth 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 and so on, in kHz. Add up the lit ones to get the frequency.
 
 Keep switch 16 off. It selects an outside reference that is not connected. Switches 13 and 14 do nothing.
+
+## Show the machine learning live
+
+Open **ML and signals** during the demo. It follows the real board.
+
+1. Set step 3, 425 kHz. **LMS block has learnt** settles near 235 ticks, the length of one output cycle. The error left over is small and the lock decision is Locked.
+2. Turn switch 15 on and press the middle button. Learning stops, the error grows and the decision changes to Not locked.
+3. Turn switch 15 off and press the middle button. It learns again and locks.
+
+The perceptron is trained once in Python and its three numbers are fixed in the chip. It makes a new decision for every comparison, but it does not retrain on the board. The LMS block does learn on the board.
+
+The yellow bar means you are looking at a recorded or frozen trace. Press **Go live** to follow the board again.
+
+## Which frequencies work
+
+Use N = 3 or more, which is 150 kHz and up. N = 1 and N = 2 (50 and 100 kHz) do not lock reliably, in the simulation or on the board. The loop is too slow to control such a low output. At 100 kHz the average speed can be right while LED 1 stays off, and that is the lock detector doing its job. Above about N = 35, and with F = 14 or 15, some settings do not lock either. The six demo steps all behave as listed.
 
 ## If something goes wrong
 
@@ -47,5 +65,6 @@ Keep switch 16 off. It selects an outside reference that is not connected. Switc
 | No data, DONE light off | Program `ADLDSEE.bit` again. The chip forgets it when power is lost |
 | No data, DONE light on | Let go of the middle button and check the USB cable |
 | Port used by another program | Close PuTTY, Tera Term or any other serial monitor |
-| Not locked | Press the middle button once and check that switch 16 is off |
+| Not locked | Press the middle button once. Check that switch 16 is off and that N is 3 or more |
+| ML and signals does not change | Look at the coloured bar. Press **Go live** if it is yellow |
 | Board not available at all | Click Practice. It simulates the same design |

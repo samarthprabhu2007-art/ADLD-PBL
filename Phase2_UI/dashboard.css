@@ -250,3 +250,16 @@ code { font-family: var(--mono); font-size: .92em; }
   .led-row { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .lever { transition: none; } }
+
+/* Live signals page */
+.source-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; margin-bottom: 12px; }
+.signal-source { flex: 1; padding: 10px 14px; border-radius: 8px; background: var(--white); border: 1px solid var(--line); font-weight: 600; }
+.signal-source.live { background: var(--accent-surface); color: var(--accent); }
+.signal-source.lost { background: #f8e9e4; color: var(--error); }
+.signal-source.recorded { background: #f6ecd6; color: #6d4a08; }
+.readings.learning { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 580px) {
+  .source-bar { flex-wrap: wrap; }
+  .readings.learning { grid-template-columns: minmax(0, 1fr); }
+  .readings.learning > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}

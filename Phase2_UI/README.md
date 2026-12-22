@@ -9,16 +9,20 @@ python Phase2_UI/run_dashboard.py
 | Page | What it is for |
 | --- | --- |
 | Board demo | Digital twin of the EDGE Artix 7 board, six demo steps, expected and measured frequency, LED reading |
-| ML and signals | Lock detector results and trace replay |
+| ML and signals | Live LMS and lock detector values from the board or Practice, and replay of recorded traces |
 | Vivado build | Build results, programming steps and the design files |
 
 **Real board** reads the USB serial port and only listens. The port is found by its FT2232 USB id. Use `--serial COM5` to choose one. The packets do not include switches 13, 14 and 16. **Practice** runs `chip.js`, a clock-by-clock copy of the design. Its packets match all 55 packets of the Vivado simulation in `verilog_uart.txt`.
 
 A step is marked as passed on the board after one second of live packets with the right switches, lock state and frequency. These marks are stored in the browser.
 
+## Live signals
+
+**ML and signals** follows whatever **Board demo** is using, the real board or Practice, five times a second over the last 10 seconds. **Freeze** or a click on a chart stops it for inspection and **Go live** resumes. The bar at the top says whether the page is live, frozen or recorded. The packets carry the largest phase error per millisecond and not the perceptron score, so the page shows the lowest score that error allows. The lock decision itself comes from the chip.
+
 ## Trace replay
 
-The default replay uses `demo_sweep.csv`, generated with `Phase2_ML/fracn_ml.py` at 400, 500, 425, and 615.625 kHz for 12, 12, 15, and 15 ms respectively. A separate 425 kHz LMS-off run follows. The LMS-on and LMS-off presets use the paired comparison traces. **Open trace file** accepts a PLL CSV or the whitespace-separated hexadecimal output of `tb_top.v`. Imports are read in the browser.
+Pick a trace under **Show**. **Frequency sweep + LMS off** uses `demo_sweep.csv`, generated with `Phase2_ML/fracn_ml.py` at 400, 500, 425, and 615.625 kHz for 12, 12, 15, and 15 ms respectively. A separate 425 kHz LMS-off run follows. The LMS-on and LMS-off presets use the paired comparison traces. **Open trace file** accepts a PLL CSV or the whitespace-separated hexadecimal output of `tb_top.v`. Imports are read in the browser.
 
 Press **Restart** to return to the start or **Play** to advance the synchronized cursor. Click a chart, use the keyboard on the timeline, or pick **Inspect** beside a verification result to inspect a sample. The verification table evaluates the whole loaded trace. **Save plots** exports the three plots as PNG and **Save results** exports the verification table as CSV.
 
