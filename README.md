@@ -20,10 +20,15 @@ For a custom run, pause the clock ticks, set `Reset = 1` and `Custom = 1`, and e
 - [Project guide](ADLD_Project_Guide_Learning_FracN_Clock_Synthesizer.pdf) covers the full design and implementation plan.
 - [ML guide](1_ML_Guide_FracN_Synthesizer.pdf) explains the Python PLL model, training workflow, and LMS experiment.
 - [Verilog guide](2_Verilog_Guide_FracN_Synthesizer.pdf) contains the RTL listings and testbenches.
-- [UI and FPGA testing guide](3_UI_FPGA_Integration_Testing_Guide.pdf) covers Basys 3 setup, UART telemetry, and verification.
+- [UI and FPGA testing guide](3_UI_FPGA_Integration_Testing_Guide.pdf) covers UART telemetry and verification. It was written for a Basys 3. The board in use is an EDGE Artix 7 (XC7A50T), so follow the [demo guide](DEMO_GUIDE.md) for switches, LEDs and buttons.
+- [Vivado design](Phase2_Vivado/README.md) holds the Verilog, pin file, testbenches and the bitstream for the EDGE Artix 7 board.
 - [ML handoff](Phase2_ML/README.md) contains reproduction commands, test results, and the integration settings `W1 = -2`, `W2 = -2`, `B = 28`. The Python model scored 93.1% on the held-out trace.
 - [ML bundle](ADLD_Phase2_ML.zip) packages the Python script, plots, CSVs, and handoff for offline use.
 
-## Dashboard replay
+## Live board demo
 
-Run `python Phase2_UI/run_dashboard.py` from the project root to open the dashboard in your browser. It can replay the bundled simulation traces, a PLL CSV, or a UART hex capture. See the [dashboard guide](Phase2_UI/README.md) for controls, exports, and the FPGA integration handoff.
+1. Connect the EDGE Artix 7 board by USB and program it with `Phase2_Vivado/build_results/ADLDSEE.bit`.
+2. Double-click `Start_dashboard.bat`, or run `python Phase2_UI/run_dashboard.py`.
+3. Follow the [demo guide](DEMO_GUIDE.md).
+
+The dashboard shows a digital twin of the board that follows the real switches and LEDs. Without a board it runs a simulation of the same design. See the [dashboard guide](Phase2_UI/README.md) for the replay tools.

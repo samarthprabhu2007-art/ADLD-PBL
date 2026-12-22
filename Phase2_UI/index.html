@@ -4,21 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Clock telemetry · Fractional-N</title>
+  <title>Fractional-N board demo</title>
   <link rel="stylesheet" href="dashboard.css">
-  <script type="module" src="dashboard.js"></script>
+  <script type="module" src="demo.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="frame topbar-inner">
       <div class="identity"><span class="mark" aria-hidden="true">∿</span><span>Fractional-N</span><span class="project">ADLD PBL</span></div>
-      <div class="top-actions"><span class="mode"><span aria-hidden="true"></span>Offline replay</span><button id="fullscreen" type="button" hidden>Full screen</button></div>
+      <nav class="tabs" aria-label="Pages"><a href="#demo">Board demo</a><a href="#signals">ML and signals</a><a href="#vivado">Vivado build</a></nav>
+      <div class="top-actions"><button id="fullscreen" type="button" hidden>Full screen</button></div>
     </div>
   </header>
-  <main class="frame">
+  <main id="demo" class="frame">
+    <section class="page-head demo-head">
+      <div><h1>Board demo</h1><p>Set the switches, press the middle button, read the LEDs.</p></div>
+      <div class="mode-area">
+        <div class="mode-switch" role="group" aria-label="Where the readings come from"><button id="mode-live" type="button">Real board</button><button id="mode-practice" type="button">Practice</button></div>
+        <p id="source-line" class="source-line" role="status"></p>
+      </div>
+    </section>
+    <div id="steps" class="steps" role="group" aria-label="Demo steps"></div>
+    <div class="demo-grid">
+      <section class="panel board-panel" aria-label="Digital twin of the board">
+        <div id="twin"></div>
+        <p id="switch-note" class="hint"></p>
+      </section>
+      <section class="panel guide-panel" aria-label="Selected demo step">
+        <dl class="compare">
+          <div><dt>We expect</dt><dd><span id="want"></span> <small>kHz</small></dd><p id="want-lock"></p></div>
+          <div><dt id="got-label"></dt><dd><span id="got"></span> <small>kHz</small></dd><p id="got-average"></p></div>
+        </dl>
+        <p id="verdict" class="verdict" role="status"></p>
+        <p id="led-sum" class="led-sum"></p>
+        <h2>Do this</h2>
+        <ol id="todo"></ol>
+        <button id="set-switches" type="button">Set the switches for me</button>
+        <h2>Say this</h2>
+        <p id="say" class="say"></p>
+        <form id="custom-form">
+          <label for="custom">Try another frequency (150 to 1,000 kHz)</label>
+          <div><input id="custom" type="number" min="150" max="1000" step="any" value="750" required><button type="submit">Show switches</button></div>
+          <p id="custom-note" class="hint" role="status"></p>
+        </form>
+      </section>
+    </div>
+    <section class="panel led-panel" aria-labelledby="led-title">
+      <div class="panel-heading"><h2 id="led-title">Read the LEDs</h2><span class="hint">Red is lit now. An outline marks the LEDs we expect.</span></div>
+      <ol id="led-row" class="led-row"></ol>
+    </section>
+    <section class="panel inside" aria-labelledby="inside-title">
+      <div class="panel-heading"><h2 id="inside-title">What is happening inside the chip</h2><button id="open-live" type="button">Plot the last 5 seconds</button></div>
+      <ol class="inside-list">
+        <li><h3>Your request</h3><b id="in-ask">—</b><p>The switches spell how many times faster than the reference the output must run.</p></li>
+        <li><h3>Steady beat</h3><b>50 kHz</b><p>The 50 MHz clock on the board is doubled to 100 MHz, then divided by 2,000. This is the reference.</p></li>
+        <li><h3>Compare</h3><b id="in-error">—</b><p>The output is divided back down and timed against the reference. One tick is 10 billionths of a second.</p></li>
+        <li><h3>Learn the wobble <small>ML, on the chip</small></h3><b id="in-lms">—</b><p id="in-lms-note"></p></li>
+        <li><h3>Correct the speed</h3><b id="in-dco">—</b><p>The leftover error nudges a control number, now <span id="in-word">—</span>. That number sets the output speed.</p></li>
+        <li><h3>Decide “locked” <small>ML, trained in Python</small></h3><b id="in-lock">—</b><p>Score = 28 − 2 × error − 2 × change in error. Now <span id="in-score">—</span>. Eight positive scores in a row turn LED 1 on. <span id="in-time"></span></p></li>
+      </ol>
+    </section>
+  </main>
+  <main id="signals" class="frame" hidden>
     <section class="page-head" aria-labelledby="title">
-      <div><h1 id="title">Clock telemetry</h1><p>All-digital fractional-N synthesizer</p></div>
+      <div><h1 id="title">ML and signals</h1><p>What the machine learning does, and recorded traces to inspect</p></div>
       <div class="reference"><span>System clock <b>100 MHz</b></span><span>Reference <b>50 kHz</b></span></div>
+    </section>
+
+    <section class="panel ml-panel" aria-labelledby="ml-title">
+      <h2 id="ml-title">Where the machine learning is</h2>
+      <div class="ml-grid">
+        <div><h3>Lock detector, trained in Python</h3><p>A perceptron, the smallest kind of neural network. It learnt from simulated runs when the loop is truly settled. Its three numbers, −2, −2 and 28, are built into the Verilog.</p>
+        <h3>LMS canceller, learns on the chip</h3><p>It keeps adjusting one number while the board runs, until the wobble caused by a fraction cancels out. In the Python model the phase error fell from 62.0 to 0.9 ticks at 425 kHz.</p></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Lock detector test results"><table><thead><tr><th scope="col">Lock detector</th><th scope="col">Correct</th><th scope="col">False locks</th><th scope="col">Missed locks</th></tr></thead><tbody id="ml-rows"></tbody></table><p class="hint">Tested on a simulated run the model had not seen, 1,979 comparisons.</p></div>
+      </div>
     </section>
 
     <dl class="readings" aria-label="Telemetry at the selected sample">
@@ -53,7 +112,7 @@
         <section class="panel source" aria-labelledby="source-title">
           <h2 id="source-title">Replay source</h2>
           <label for="preset">Simulation trace</label>
-          <select id="preset"><option value="demo">Frequency sweep + LMS off</option><option value="on">425 kHz · LMS on</option><option value="off">425 kHz · LMS off</option></select>
+          <select id="preset"><option value="demo">Frequency sweep + LMS off</option><option value="on">425 kHz · LMS on</option><option value="off">425 kHz · LMS off</option><option value="verilog">Vivado simulation packets</option></select>
           <button id="open-file" type="button">Open trace file</button>
           <input id="trace-file" type="file" accept=".csv,.txt,text/plain,text/csv" hidden>
           <p class="hint">PLL CSV log or UART hex capture</p>
@@ -81,6 +140,36 @@
       </div>
       <details><summary>Pass criteria</summary><p>Lock must hold for 5 ms. At verification, frequency error must be within 1,000 ppm. UART captures also need the frequency meter within 1.5 kHz of target. CSV logs use the frequency control word and provide no independent meter reading. A segment with less than 6 ms and no passing window is marked incomplete.</p></details>
     </section>
+  </main>
+  <main id="vivado" class="frame" hidden>
+    <section class="page-head"><div><h1>Vivado build</h1><p>The Verilog design for the EDGE Artix 7 board</p></div></section>
+    <dl class="readings">
+      <div><dt>Timing</dt><dd class="good">Met</dd><p>0.966 ns to spare at 100 MHz</p></div>
+      <div><dt>Logic used</dt><dd>1.6%</dd><p>528 of 32,600 LUTs</p></div>
+      <div><dt>Registers used</dt><dd>0.8%</dd><p>548 of 65,200</p></div>
+      <div><dt>FPGA chip</dt><dd>XC7A50T</dd><p>FTG256 package, speed grade 1</p></div>
+    </dl>
+    <div class="viv-grid">
+      <section class="panel prose"><h2>Load the design onto the board</h2><ol>
+        <li>Connect the board by USB and switch it on.</li>
+        <li>In Vivado, open <b>ADLDSEE.xpr</b>. Click <b>Open Hardware Manager</b>, <b>Open Target</b>, <b>Auto Connect</b>.</li>
+        <li>Click <b>Program Device</b> and choose <b>ADLDSEE.bit</b>.</li>
+        <li>Wait for the <b>DONE</b> light. The Board demo page then turns live by itself.</li>
+        <li>Load it again whenever the board loses power, because the chip forgets the design.</li></ol></section>
+      <section class="panel prose"><h2>How the three parts join</h2><ol>
+        <li><b>Python ML</b> trains the lock detector and gives three numbers: −2, −2, 28.</li>
+        <li><b>Verilog</b> has those numbers in <code>adpll.v</code>. <b>Vivado</b> turns the Verilog into <code>ADLDSEE.bit</code>.</li>
+        <li><b>The board</b> runs it and sends a 20-byte status packet over USB 1,000 times a second.</li>
+        <li><b>This dashboard</b> reads the packets and moves the switches and LEDs on the drawing.</li></ol></section>
+    </div>
+    <section class="panel verification"><h2>Files in the design</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Design files"><table class="files"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody>
+      <tr><td>ADLDSEE.v</td><td>Top level for the EDGE board. Turns its 50 MHz clock into 100 MHz.</td></tr>
+      <tr><td>basys3_top.v</td><td>Connects switches, LEDs, the frequency meter and USB data. The name is from the first board, and the logic is the same.</td></tr>
+      <tr><td>adpll.v</td><td>The clock synthesizer, with the LMS canceller and the perceptron lock detector.</td></tr>
+      <tr><td>telemetry.v, uart_tx.v</td><td>Build and send the status packets this dashboard reads.</td></tr>
+      <tr><td>div_n.v, naive_div.v</td><td>Two standalone dividers, compared in simulation.</td></tr>
+      <tr><td>ADLDSEE.xdc</td><td>Says which chip pin each switch, LED and button uses.</td></tr>
+    </tbody></table></div></section>
   </main>
 </body>
 </html>

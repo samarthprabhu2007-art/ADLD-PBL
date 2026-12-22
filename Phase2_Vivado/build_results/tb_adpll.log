@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# xsim v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Tue Dec 22 10:29:12 2026
+# Process ID         : 5092
+# Current directory  : C:/build/fracn_build/sim
+# Command line       : xsim.exe -log tb_adpll.log -mode tcl -source {xsim.dir/tb_adpll_sim/xsim_script.tcl}
+# Log file           : C:/build/fracn_build/sim/tb_adpll.log
+# Journal file       : C:/build/fracn_build/sim\xsim.jou
+# Running On         : build-pc
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 255H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33713 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35861 MB
+# Available Virtual  : 18162 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_adpll_sim/xsim_script.tcl
+# xsim {tb_adpll_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+phase1 N=8 F=0/16 fout=400.0 kHz expected=400.0 kHz locked=1
+phase2 N=10 F=0/16 fout=500.0 kHz expected=500.0 kHz locked=1
+phase3 N=8 F=8/16 fout=425.0 kHz expected=425.0 kHz locked=1
+phase4 N=12 F=5/16 fout=615.5 kHz expected=615.6 kHz locked=1
+ALL FREQUENCY CHECKS PASSED
+$finish called at time : 40000100 ns : File "C:/build/fracn_build/src/tb_adpll.v" Line 69
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 10:29:19 2026...

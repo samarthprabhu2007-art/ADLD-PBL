@@ -4,7 +4,7 @@ const MAX_FCW = 2 ** 24 - 1;
 const COLUMNS = ['t_ns', 'N', 'F', 'e_c', 'fcw', 'locked', 'g'];
 
 export function withFrequency(sample) {
-  const target = (sample.n + sample.f / 16) * REFERENCE_KHZ;
+  const target = ((sample.n || 256) + sample.f / 16) * REFERENCE_KHZ; // N = 0 wraps to 256 in the divider
   const frequency = sample.fcw * SYSTEM_HZ / 2 ** 24 / 1000;
   return { ...sample, target, frequency, ppm: target ? (frequency - target) / target * 1e6 : null };
 }
@@ -51,52 +51,74 @@ function signed(value, bits) {
   return value >= 2 ** (bits - 1) ? value - 2 ** bits : value;
 }
 
+// Decodes 20-byte telemetry packets from a byte stream. push() keeps an unfinished packet
+// for the next call, so it serves both saved captures and the live board.
+export class PacketDecoder {
+  constructor() {
+    this.rest = new Uint8Array();
+    this.time = 0;
+    this.previousSeq = null;
+    this.stats = { received: 0, rejected: 0, missing: 0, duplicates: 0 };
+  }
+
+  push(chunk) {
+    const bytes = new Uint8Array(this.rest.length + chunk.length);
+    bytes.set(this.rest);
+    bytes.set(chunk, this.rest.length);
+    const samples = [];
+    let offset = 0;
+    while (offset + 20 <= bytes.length) {
+      if (bytes[offset] !== 0xa5 || bytes[offset + 1] !== 0x5a) {
+        offset++;
+        continue;
+      }
+      const packet = bytes.subarray(offset, offset + 20);
+      const checksum = packet.subarray(2, 19).reduce((value, byte) => value ^ byte, 0);
+      if (checksum !== packet[19]) {
+        this.stats.rejected++;
+        offset++;
+        continue;
+      }
+      offset += 20;
+      const sample = this.sample(packet);
+      if (sample) samples.push(sample);
+    }
+    this.rest = bytes.slice(offset);
+    return samples;
+  }
+
+  sample(packet) {
+    const seq = packet[18];
+    const elapsed = this.previousSeq === null ? 1 : (seq - this.previousSeq + 256) % 256;
+    this.previousSeq = seq;
+    if (elapsed === 0) {
+      this.stats.duplicates++;
+      return null;
+    }
+    this.time += elapsed;
+    this.stats.missing += elapsed - 1;
+    this.stats.received++;
+    const word = start => (packet[start] << 8) | packet[start + 1];
+    const triple = start => (packet[start] << 16) | word(start + 1);
+    const lockCount = word(16);
+    return withFrequency({
+      time: this.time, n: packet[14], f: packet[15] & 15, error: signed(word(2), 16), peak: word(4),
+      fcw: triple(6), locked: Boolean(packet[15] & 128), gain: -signed(triple(9), 24) / 16,
+      lms: !(packet[15] & 64), meter: word(12), acquisition: lockCount === 65535 ? null : lockCount * 0.02,
+      gap: elapsed > 1, seq,
+    });
+  }
+}
+
 export function readCapture(text) {
   const tokens = text.trim().split(/\s+/);
   if (tokens.some(token => !/^(?:0x)?[a-f\d]{2}$/i.test(token))) {
     throw new Error('Expected two-digit hexadecimal bytes separated by spaces or line breaks');
   }
-  const bytes = Uint8Array.from(tokens, token => parseInt(token, 16));
-  const samples = [];
-  let rejected = 0;
-  let missing = 0;
-  let duplicates = 0;
-  let previousSeq = null;
-  let time = 0;
-  for (let offset = 0; offset + 20 <= bytes.length;) {
-    if (bytes[offset] !== 0xa5 || bytes[offset + 1] !== 0x5a) {
-      offset++;
-      continue;
-    }
-    const packet = bytes.subarray(offset, offset + 20);
-    const checksum = packet.subarray(2, 19).reduce((value, byte) => value ^ byte, 0);
-    if (checksum !== packet[19]) {
-      rejected++;
-      offset++;
-      continue;
-    }
-    offset += 20;
-    const seq = packet[18];
-    const elapsed = previousSeq === null ? 1 : (seq - previousSeq + 256) % 256;
-    previousSeq = seq;
-    if (elapsed === 0) {
-      duplicates++;
-      continue;
-    }
-    time += elapsed;
-    missing += elapsed - 1;
-    const word = start => (packet[start] << 8) | packet[start + 1];
-    const triple = start => (packet[start] << 16) | word(start + 1);
-    const lockCount = word(16);
-    samples.push(withFrequency({
-      time, n: packet[14], f: packet[15] & 15, error: signed(word(2), 16), peak: word(4),
-      fcw: triple(6), locked: Boolean(packet[15] & 128), gain: -signed(triple(9), 24) / 16,
-      lms: !(packet[15] & 64), meter: word(12), acquisition: lockCount === 65535 ? null : lockCount * 0.02,
-      gap: elapsed > 1,
-    }));
-  }
-  if (!samples.length) throw new Error(`No valid UART packets found (${rejected} checksum errors)`);
-  return { samples, packetStats: { received: samples.length, rejected, missing, duplicates } };
+  const decoder = new PacketDecoder();
+  const samples = decoder.push(Uint8Array.from(tokens, token => parseInt(token, 16)));
+  if (!samples.length) throw new Error(`No valid UART packets found (${decoder.stats.rejected} checksum errors)`);
+  return { samples, packetStats: decoder.stats };
 }
 
 export function buildTrace(sources) {

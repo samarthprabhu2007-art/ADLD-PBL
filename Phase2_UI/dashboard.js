@@ -2,11 +2,12 @@ import { buildTrace, readCapture, readCsv } from './telemetry.js';
 import { drawCursor, drawPlot, exportPlots, PLOTS, viewport } from './scope.js';
 
 const element = id => document.getElementById(id);
-const $ = Object.fromEntries([...document.querySelectorAll('[id]')].map(node => [node.id, node]));
+const $ = Object.fromEntries([...document.querySelectorAll('#signals [id], .topbar [id]')].map(node => [node.id, node]));
 const PRESETS = {
   demo: { label: 'Frequency sweep + LMS-off baseline', runs: [['demo_sweep.csv', true], ['lms_off.csv', false]] },
   on: { label: '425 kHz · LMS on', runs: [['lms_on.csv', true]] },
   off: { label: '425 kHz · LMS off', runs: [['lms_off.csv', false]] },
+  verilog: { label: 'Vivado simulation of the board packets', capture: 'verilog_uart.txt' },
 };
 const plots = PLOTS.map(plot => ({ ...plot, canvas: element(`${plot.key === 'error' ? 'phase' : plot.key}-chart`) }));
 const preset = $.preset;
@@ -196,8 +197,14 @@ async function loadTrace(action, presetValue) {
 }
 
 function loadPreset(key) {
-  const { label, runs } = PRESETS[key];
+  const { label, runs, capture } = PRESETS[key];
   return loadTrace(async () => {
+    if (capture) {
+      const response = await fetch(`/traces/${capture}`);
+      if (!response.ok) throw new Error(`Cannot load ${capture}`);
+      const input = readCapture(await response.text());
+      return { ...buildTrace([{ label: capture, samples: input.samples }]), label, kind: 'Vivado simulation', packetStats: input.packetStats };
+    }
     const sources = await Promise.all(runs.map(async ([filename, lms]) => {
       const response = await fetch(`/traces/${filename}`);
       if (!response.ok) throw new Error(`Cannot load ${filename}. Check the Phase2_ML folder`);
@@ -205,6 +212,15 @@ function loadPreset(key) {
     }));
     return { ...buildTrace(sources), label, kind: 'Python simulation' };
   }, key);
+}
+
+// Shows the last few seconds received from the real board.
+export function openLiveTrace(samples) {
+  return loadTrace(async () => {
+    const start = samples[0].time - 1;
+    const rows = samples.map(row => ({ ...row, time: row.time - start }));
+    return { ...buildTrace([{ label: 'Live board', samples: rows }]), label: 'Recorded from the real board', kind: 'Live board' };
+  }, '');
 }
 
 function openFile(file) {

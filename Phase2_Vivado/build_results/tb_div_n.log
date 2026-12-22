@@ -1,0 +1,43 @@
+#-----------------------------------------------------------
+# xsim v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Tue Dec 22 10:29:00 2026
+# Process ID         : 17924
+# Current directory  : C:/build/fracn_build/sim
+# Command line       : xsim.exe -log tb_div_n.log -mode tcl -source {xsim.dir/tb_div_n_sim/xsim_script.tcl}
+# Log file           : C:/build/fracn_build/sim/tb_div_n.log
+# Journal file       : C:/build/fracn_build/sim\xsim.jou
+# Running On         : build-pc
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 255H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33713 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35861 MB
+# Available Virtual  : 18172 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_div_n_sim/xsim_script.tcl
+# xsim {tb_div_n_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+N= 2 period= 20.0 ns (exp  20.0) high= 10.0 ns (exp  10.0) duty=50.0%
+N= 3 period= 30.0 ns (exp  30.0) high= 15.0 ns (exp  15.0) duty=50.0%
+N= 4 period= 40.0 ns (exp  40.0) high= 20.0 ns (exp  20.0) duty=50.0%
+N= 5 period= 50.0 ns (exp  50.0) high= 25.0 ns (exp  25.0) duty=50.0%
+N= 6 period= 60.0 ns (exp  60.0) high= 30.0 ns (exp  30.0) duty=50.0%
+N= 7 period= 70.0 ns (exp  70.0) high= 35.0 ns (exp  35.0) duty=50.0%
+N= 8 period= 80.0 ns (exp  80.0) high= 40.0 ns (exp  40.0) duty=50.0%
+N= 9 period= 90.0 ns (exp  90.0) high= 45.0 ns (exp  45.0) duty=50.0%
+N=10 period=100.0 ns (exp 100.0) high= 50.0 ns (exp  50.0) duty=50.0%
+N=11 period=110.0 ns (exp 110.0) high= 55.0 ns (exp  55.0) duty=50.0%
+N=12 period=120.0 ns (exp 120.0) high= 60.0 ns (exp  60.0) duty=50.0%
+glitch test: shortest high pulse while reprogramming = 15.0 ns (must be >= 15.0)
+ALL TESTS PASSED
+$finish called at time : 9615 ns : File "C:/build/fracn_build/src/tb_div_n.v" Line 41
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 10:29:03 2026...

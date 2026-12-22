@@ -1,0 +1,34 @@
+#-----------------------------------------------------------
+# xsim v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Tue Dec 22 10:29:06 2026
+# Process ID         : 28280
+# Current directory  : C:/build/fracn_build/sim
+# Command line       : xsim.exe -log tb_cmp.log -mode tcl -source {xsim.dir/tb_cmp_sim/xsim_script.tcl}
+# Log file           : C:/build/fracn_build/sim/tb_cmp.log
+# Journal file       : C:/build/fracn_build/sim\xsim.jou
+# Running On         : build-pc
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 255H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33713 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35861 MB
+# Available Virtual  : 18230 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_cmp_sim/xsim_script.tcl
+# xsim {tb_cmp_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+longest output period while N changes (legal max = 11 cycles = 110 ns):
+  div_n (shadow register) : 110 ns
+  naive mod-N             : 2560 ns
+PASS: div_n never produced a glitch period
+$finish called at time : 13955 ns : File "C:/build/fracn_build/src/tb_cmp.v" Line 24
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 10:29:09 2026...
