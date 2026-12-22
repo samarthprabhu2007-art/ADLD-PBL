@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Clock telemetry · Fractional-N</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="identity"><span class="mark" aria-hidden="true">∿</span><span>Fractional-N</span><span class="project">ADLD PBL</span></div>
+      <div class="top-actions"><span class="mode"><span aria-hidden="true"></span>Offline replay</span><button id="fullscreen" type="button" hidden>Full screen</button></div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="page-head" aria-labelledby="title">
+      <div><h1 id="title">Clock telemetry</h1><p>All-digital fractional-N synthesizer</p></div>
+      <div class="reference"><span>System clock <b>100 MHz</b></span><span>Reference <b>50 kHz</b></span></div>
+    </section>
+
+    <dl class="readings" aria-label="Telemetry at the selected sample">
+      <div><dt>DCO frequency</dt><dd><span id="frequency">—</span> <small>kHz</small></dd><p>From frequency control word</p></div>
+      <div><dt>Target frequency</dt><dd><span id="target">—</span> <small>kHz</small></dd><p id="ratio">(N + F/16) × 50 kHz</p></div>
+      <div><dt>Frequency error</dt><dd><span id="ppm">—</span> <small>ppm</small></dd><p>Relative to target</p></div>
+      <div><dt>PLL lock</dt><dd class="lock-value" id="lock">—</dd><p id="lock-time">Acquisition time</p></div>
+    </dl>
+
+    <div class="workspace">
+      <section class="scope" aria-labelledby="signal-title">
+        <div class="scope-head">
+          <div><h2 id="signal-title">Signal trace</h2><p id="trace-label">Loading demonstration data</p></div>
+          <button id="save-plots" type="button" disabled>Save plots</button>
+        </div>
+        <div class="plot-head"><h3>Output frequency <span>kHz</span></h3><div class="legend"><span class="key frequency-key">DCO</span><span class="key target-key">Target</span><span class="key lock-key">Locked</span></div></div>
+        <canvas id="frequency-chart" class="chart primary-chart" role="img" aria-label="DCO and target frequency over replay time, with shaded lock intervals"></canvas>
+        <div class="plot-head compact"><h3>Corrected phase error <span>clocks</span></h3><output id="phase-readout">—</output></div>
+        <canvas id="phase-chart" class="chart detail-chart" role="img" aria-label="Corrected phase error over replay time"></canvas>
+        <div class="plot-head compact"><h3>LMS gain <span>−g/16, clocks</span></h3><output id="gain-readout">—</output></div>
+        <canvas id="gain-chart" class="chart detail-chart last-chart" role="img" aria-label="Learned LMS gain over replay time"></canvas>
+        <div class="transport">
+          <button type="button" id="play" class="primary" disabled>Play</button>
+          <button type="button" id="restart" disabled>Restart</button>
+          <div class="scrubber"><label class="sr-only" for="position">Replay position</label><input id="position" type="range" min="0" max="0" value="0" disabled><output id="position-text" for="position">— ms</output></div>
+          <label class="sr-only" for="speed">Playback speed</label>
+          <select id="speed"><option value="2">2 ms/s</option><option value="4" selected>4 ms/s</option><option value="8">8 ms/s</option><option value="20">20 ms/s</option></select>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="Replay source and sample details">
+        <section class="panel source" aria-labelledby="source-title">
+          <h2 id="source-title">Replay source</h2>
+          <label for="preset">Simulation trace</label>
+          <select id="preset"><option value="demo">Frequency sweep + LMS off</option><option value="on">425 kHz · LMS on</option><option value="off">425 kHz · LMS off</option></select>
+          <button id="open-file" type="button">Open trace file</button>
+          <input id="trace-file" type="file" accept=".csv,.txt,text/plain,text/csv" hidden>
+          <p class="hint">PLL CSV log or UART hex capture</p>
+          <p class="source-note" id="source-note" role="status"></p>
+          <p class="error" id="source-error" role="alert" hidden></p>
+        </section>
+        <section class="panel" aria-labelledby="sample-title">
+          <div class="panel-heading"><h2 id="sample-title">Selected sample</h2><span id="sample-time" class="numeric">—</span></div>
+          <dl class="sample-list">
+            <div><dt>Divider registers</dt><dd id="registers">—</dd></div>
+            <div><dt>LMS canceller</dt><dd id="lms">—</dd></div>
+            <div><dt>Frequency meter</dt><dd id="meter">—</dd></div>
+            <div><dt>Peak |phase error|</dt><dd id="peak">—</dd></div>
+            <div><dt>Frequency control word</dt><dd id="fcw">—</dd></div>
+          </dl>
+          <p id="packet-stats" class="hint" hidden></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel verification" aria-labelledby="verification-title">
+      <div class="verification-head"><div><h2 id="verification-title">Verification</h2><p id="summary" role="status">Waiting for trace data</p></div><button id="export" type="button" disabled>Save results</button></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Verification results">
+        <table><thead><tr><th scope="col">Result</th><th scope="col">Divider</th><th scope="col">LMS</th><th scope="col">Target (kHz)</th><th scope="col">DCO (kHz)</th><th scope="col">Error (ppm)</th><th scope="col">Lock (ms)</th><th scope="col">Peak (clocks)</th><th scope="col">Trace</th></tr></thead><tbody id="results"></tbody></table>
+      </div>
+      <details><summary>Pass criteria</summary><p>Lock must hold for 5 ms. At verification, frequency error must be within 1,000 ppm. UART captures also need the frequency meter within 1.5 kHz of target. CSV logs use the frequency control word and provide no independent meter reading. A segment with less than 6 ms and no passing window is marked incomplete.</p></details>
+    </section>
+  </main>
+</body>
+</html>

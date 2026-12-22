@@ -23,3 +23,7 @@ For a custom run, pause the clock ticks, set `Reset = 1` and `Custom = 1`, and e
 - [UI and FPGA testing guide](3_UI_FPGA_Integration_Testing_Guide.pdf) covers Basys 3 setup, UART telemetry, and verification.
 - [ML handoff](Phase2_ML/README.md) contains reproduction commands, test results, and the integration settings `W1 = -2`, `W2 = -2`, `B = 28`. The Python model scored 93.1% on the held-out trace.
 - [ML bundle](ADLD_Phase2_ML.zip) packages the Python script, plots, CSVs, and handoff for offline use.
+
+## Dashboard replay
+
+Run `python Phase2_UI/run_dashboard.py` from the project root to open the dashboard in your browser. It can replay the bundled simulation traces, a PLL CSV, or a UART hex capture. See the [dashboard guide](Phase2_UI/README.md) for controls, exports, and the FPGA integration handoff.
